@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sure Update — Real-time World News</title>
+  <meta name="description" content="Sure Update delivers real-time world news to clients. Fast. Reliable. Curated." />
+  <!-- Tailwind CDN for quick styling (replace with your build pipeline for production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small extra styles */
+    .marquee {white-space: nowrap; overflow: hidden}
+    .marquee > div {display: inline-block; padding-left: 100%; animation: marquee 18s linear infinite}
+    @keyframes marquee {from{transform: translateX(0)} to{transform: translateX(-100%)}}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <header class="bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-white font-bold">SU</div>
+        <div>
+          <a href="#" class="text-xl font-extrabold">Sure Update</a>
+          <div class="text-xs text-slate-500">Real-time world news delivered</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="#feed" class="hover:underline">Live Feed</a>
+        <a href="#about" class="hover:underline">About</a>
+        <a href="#pricing" class="hover:underline">Pricing</a>
+        <a href="#contact" class="hover:underline">Contact</a>
+      </nav>
+      <div class="hidden md:flex gap-3">
+        <button id="subscribeBtn" class="px-4 py-2 bg-indigo-600 text-white rounded-md shadow">Subscribe</button>
+      </div>
+      <button class="md:hidden" id="menuBtn">☰</button>
+    </div>
+    <div class="bg-indigo-50 border-t border-indigo-100">
+      <div class="max-w-6xl mx-auto px-6 py-2 text-sm marquee">
+        <div id="ticker">Loading headlines...</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-12">
+    <section class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Instant, reliable world news — delivered in real time.</h1>
+        <p class="mt-4 text-lg text-slate-700">Sure Update connects to trusted news sources and pushes breaking news to clients with low latency. Use our live feed, RSS/HTTP endpoints, or subscribe to pushes via WebSockets.</p>
+        <div class="mt-6 flex gap-4">
+          <a href="#feed" class="px-5 py-3 bg-indigo-600 text-white rounded-md shadow">View Live Feed</a>
+          <a href="#pricing" class="px-5 py-3 border rounded-md">See Pricing</a>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <h3 class="font-semibold">Live demo (simulated)</h3>
+        <div id="liveCard" class="mt-4 space-y-4">
+          <!-- Items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="feed" class="mt-12">
+      <h2 class="text-2xl font-bold">Live Feed</h2>
+      <p class="text-sm text-slate-600 mt-2">This feed can be wired to your real-time source (WebSocket/Server-Sent Events) or periodically polled from a news API.</p>
+
+      <div class="mt-4 grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2">
+          <div id="feedList" class="space-y-4">
+            <!-- feed items here -->
+          </div>
+        </div>
+        <aside class="bg-white p-4 rounded-lg shadow">
+          <h4 class="font-semibold">Quick facts</h4>
+          <ul class="mt-3 text-sm text-slate-600 space-y-2">
+            <li>Low-latency delivery via WebSockets</li>
+            <li>Curated sources with automatic dedupe</li>
+            <li>Custom filters and topics</li>
+            <li>Enterprise SLA and integration support</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pricing" class="mt-12">
+      <h2 class="text-2xl font-bold">Pricing</h2>
+      <div class="mt-6 grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-semibold">Starter</h3>
+          <p class="mt-2 text-lg">Free</p>
+          <p class="mt-4 text-sm text-slate-600">Basic headlines, delayed by 60s, 1 developer key.</p>
+          <div class="mt-6"><button class="w-full py-2 border rounded">Get started</button></div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow border-2 border-indigo-100">
+          <h3 class="font-semibold">Pro</h3>
+          <p class="mt-2 text-lg">$49 / month</p>
+          <p class="mt-4 text-sm text-slate-600">Real-time WebSocket feed, filters, 5 dev keys.</p>
+          <div class="mt-6"><button class="w-full py-2 bg-indigo-600 text-white rounded">Buy Pro</button></div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-semibold">Enterprise</h3>
+          <p class="mt-2 text-lg">Custom</p>
+          <p class="mt-4 text-sm text-slate-600">SLA, dedicated endpoints, priority support.</p>
+          <div class="mt-6"><button class="w-full py-2 border rounded">Contact Sales</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="mt-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-2xl font-bold">About Sure Update</h2>
+      <p class="mt-2 text-slate-700">Built for organisations that need the latest facts — not noise. We normalize feeds, deduplicate overlapping reports, attach metadata (source, confidence, geolocation), and deliver to your systems via WebSocket, HTTP, or direct push integrations.</p>
+    </section>
+
+    <section id="contact" class="mt-12 grid md:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="font-semibold">Contact</h3>
+        <p class="mt-2 text-sm text-slate-600">Questions about integration? Reach out and we'll reply within one business day.</p>
+        <form id="contactForm" class="mt-4 space-y-3">
+          <input name="name" required placeholder="Your name" class="w-full border p-2 rounded" />
+          <input name="email" required placeholder="Email" class="w-full border p-2 rounded" />
+          <textarea name="message" required placeholder="How can we help?" class="w-full border p-2 rounded"></textarea>
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Send</button>
+        </form>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="font-semibold">Subscribe</h3>
+        <p class="mt-2 text-sm text-slate-600">Get breaking headlines to your inbox.</p>
+        <form id="subscribeForm" class="mt-4 flex gap-2">
+          <input type="email" name="email" placeholder="you@example.com" class="flex-1 border p-2 rounded" required />
+          <button class="px-4 py-2 bg-indigo-600 text-white rounded">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between">
+      <div class="text-sm text-slate-600">© Sure Update — Real-time World News</div>
+      <div class="text-sm text-slate-600">Built with ❤️ • <a href="#" class="underline">Privacy</a> • <a href="#" class="underline">Terms</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Demo client-side script
+    // This static demo simulates a realtime feed. Replace the simulateFeed() and connectRealTime() functions
+    // with actual integration to your WebSocket/SSE/news API.
+
+    const sampleHeadlines = [
+      {title: 'Global markets react to new trade deal', source: 'GlobalTimes', ts: '2m ago'},
+      {title: 'Historic climate agreement reached at summit', source: 'EnviroNews', ts: '5m ago'},
+      {title: 'Tech giant releases next-gen AI chip', source: 'TechBeat', ts: '9m ago'},
+    ];
+
+    function renderTicker(items){
+      const ticker = document.getElementById('ticker');
+      ticker.innerText = items.map(i => `${i.title} — ${i.source}`).join('   •   ');
+    }
+
+    function renderLiveCard(items){
+      const c = document.getElementById('liveCard');
+      c.innerHTML = '';
+      items.slice(0,3).forEach(i => {
+        const el = document.createElement('div');
+        el.className = 'p-4 border rounded';
+        el.innerHTML = `<div class="font-semibold">${i.title}</div><div class="text-xs text-slate-500 mt-1">${i.source} · ${i.ts}</div>`;
+        c.appendChild(el);
+      })
+    }
+
+    function renderFeedList(items){
+      const list = document.getElementById('feedList');
+      list.innerHTML = '';
+      items.forEach(i => {
+        const el = document.createElement('article');
+        el.className = 'bg-white p-4 rounded shadow-sm';
+        el.innerHTML = `<h4 class="font-semibold">${i.title}</h4><div class="text-xs text-slate-500 mt-1">${i.source} · ${i.ts}</div><p class="mt-2 text-sm text-slate-600">${i.summary || 'Summary not available.'}</p>`;
+        list.appendChild(el);
+      });
+    }
+
+    // Simulate incoming realtime events every few seconds
+    function simulateFeed(){
+      let items = [...sampleHeadlines];
+      renderTicker(items);
+      renderLiveCard(items);
+      renderFeedList(items);
+
+      setInterval(() => {
+        const now = new Date();
+        const newItem = {title: `Breaking: something new at ${now.toLocaleTimeString()}`, source: 'Wire', ts: 'just now', summary: 'This is a simulated breaking item for the static demo.'}
+        items.unshift(newItem);
+        if(items.length>20) items.pop();
+        renderTicker(items);
+        renderLiveCard(items);
+        renderFeedList(items);
+      }, 7000);
+    }
+
+    /*
+      HOW TO PLUG A REAL SOURCE
+      -------------------------
+      Option A - WebSocket (recommended for low-latency):
+        const ws = new WebSocket('wss://your-sure-update-endpoint');
+        ws.onmessage = (evt) => {
+          const data = JSON.parse(evt.data); // expect {title, source, ts, summary}
+          items.unshift(data);
+          renderTicker(items);
+          renderFeedList(items);
+        }
+
+      Option B - Server-Sent Events (SSE):
+        const es = new EventSource('https://your-sure-update-endpoint/sse');
+        es.onmessage = e => { ... }
+
+      Option C - Poll a news API periodically (higher latency):
+        setInterval(async () => { const res = await fetch('/api/latest'); const json = await res.json(); items = json; renderFeedList(items); }, 5000);
+    */
+
+    // Wire up forms (demo only)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{e.preventDefault(); alert('Contact form submitted (demo)')});
+    document.getElementById('subscribeForm').addEventListener('submit', (e)=>{e.preventDefault(); alert('Subscribed (demo)')});
+    document.getElementById('subscribeBtn').addEventListener('click', ()=>{document.getElementById('subscribeForm').querySelector('input').focus()});
+
+    // Start demo
+    simulateFeed();
+  </script>
+</body>
+</html>
